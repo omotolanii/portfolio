@@ -1,0 +1,209 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Sade Period Tracker — Ajileye Omotolani</title>
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=DM+Serif+Display:ital@0;1&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet" />
+<style>
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+  :root {
+    --ink: #111110; --ink-muted: #6b6b67; --ink-faint: #c4c4be;
+    --bg: #faf9f7; --bg-card: #ffffff;
+    --accent-warm: #d4622a;
+    --border: rgba(0,0,0,0.08); --border-strong: rgba(0,0,0,0.14);
+    --serif: 'DM Serif Display', Georgia, serif;
+    --sans: 'DM Sans', system-ui, sans-serif;
+    --max: 780px;
+  }
+  html { scroll-behavior: smooth; }
+  body { font-family: var(--sans); background: var(--bg); color: var(--ink); font-size: 16px; line-height: 1.65; -webkit-font-smoothing: antialiased; }
+  nav { position: fixed; top: 0; left: 0; right: 0; z-index: 100; display: flex; justify-content: space-between; align-items: center; padding: 1.25rem 4rem; background: rgba(250,249,247,0.88); backdrop-filter: blur(12px); border-bottom: 1px solid var(--border); }
+  .nav-logo { font-family: var(--serif); font-size: 1.1rem; color: var(--ink); text-decoration: none; }
+  .nav-back { font-size: 0.85rem; color: var(--ink-muted); text-decoration: none; display: flex; align-items: center; gap: 6px; transition: color 0.2s; }
+  .nav-back:hover { color: var(--ink); }
+  .project-hero { padding: 9rem 4rem 5rem; max-width: var(--max); margin: 0 auto; }
+  .section-label { font-size: 0.75rem; font-weight: 500; letter-spacing: 0.12em; text-transform: uppercase; color: var(--ink-faint); margin-bottom: 1rem; }
+  .project-title { font-family: var(--serif); font-size: clamp(2.2rem, 5vw, 3.5rem); letter-spacing: -0.025em; line-height: 1.1; margin-bottom: 1.5rem; }
+  .project-subtitle { font-size: 1.05rem; color: var(--ink-muted); line-height: 1.75; max-width: 560px; }
+  .project-cover { width: 100%; max-width: 1100px; margin: 0 auto; padding: 0 4rem; }
+  .cover-img { width: 100%; aspect-ratio: 16/8; border-radius: 20px; overflow: hidden; display: flex; align-items: center; justify-content: center; background: linear-gradient(135deg, #f0ebe2 0%, #e0d8cc 100%); font-family: var(--serif); font-style: italic; font-size: 2rem; color: rgba(0,0,0,0.14); }
+  .project-body { max-width: var(--max); margin: 0 auto; padding: 4rem 4rem 6rem; }
+  .meta-row { display: grid; grid-template-columns: repeat(4, 1fr); gap: 1px; border: 1px solid var(--border); border-radius: 14px; overflow: hidden; background: var(--border); margin: 3rem 0; }
+  .meta-cell { background: var(--bg-card); padding: 1.25rem 1.5rem; }
+  .meta-label { font-size: 0.72rem; font-weight: 500; letter-spacing: 0.08em; text-transform: uppercase; color: var(--ink-faint); margin-bottom: 4px; }
+  .meta-val { font-size: 0.9rem; font-weight: 500; color: var(--ink); }
+  .section-heading { font-family: var(--serif); font-size: 1.6rem; letter-spacing: -0.02em; margin-bottom: 1rem; margin-top: 3rem; }
+  .section-heading:first-child { margin-top: 0; }
+  .body-text { font-size: 0.97rem; color: var(--ink-muted); line-height: 1.85; margin-bottom: 1rem; }
+  .goals-list { list-style: none; margin: 1rem 0 2rem; display: flex; flex-direction: column; gap: 10px; }
+  .goals-list li { display: flex; align-items: flex-start; gap: 12px; font-size: 0.95rem; color: var(--ink-muted); line-height: 1.6; }
+  .goal-dot { width: 6px; height: 6px; border-radius: 50%; background: var(--accent-warm); flex-shrink: 0; margin-top: 9px; }
+  hr { border: none; border-top: 1px solid var(--border); margin: 3rem 0; }
+
+  /* BEFORE / AFTER — desktop web layout */
+  .ba-section { margin: 2rem 0 3rem; }
+  .ba-label-row { display: flex; gap: 1rem; margin-bottom: 1rem; }
+  .ba-label { flex: 1; text-align: center; font-size: 0.72rem; font-weight: 500; letter-spacing: 0.1em; text-transform: uppercase; padding: 6px 0; border-radius: 8px; }
+  .ba-label.before { color: var(--ink-faint); background: rgba(0,0,0,0.04); }
+  .ba-label.after { color: var(--accent-warm); background: rgba(212,98,42,0.08); }
+  .ba-screens { display: grid; grid-template-columns: 1fr 1fr; gap: 1rem; }
+  .web-mock { border-radius: 14px; border: 1px solid var(--border); overflow: hidden; background: var(--bg-card); }
+  .web-bar { height: 32px; background: #f5f4f0; border-bottom: 1px solid var(--border); display: flex; align-items: center; padding: 0 12px; gap: 6px; }
+  .bar-dot { width: 8px; height: 8px; border-radius: 50%; }
+  .web-body { padding: 14px; display: flex; flex-direction: column; gap: 8px; }
+
+  /* Before: 7-step progress bar + separate sections */
+  .steps-bar { display: flex; gap: 3px; margin-bottom: 10px; }
+  .step-pip { flex: 1; height: 4px; border-radius: 2px; background: #e0ddd6; }
+  .step-pip.done { background: #888; }
+  .step-pip.active { background: var(--ink); }
+  .section-block { background: #f5f4f0; border-radius: 8px; padding: 10px; display: flex; flex-direction: column; gap: 6px; }
+  .s-title { height: 8px; width: 50%; background: #d8d6d0; border-radius: 4px; }
+  .s-row { display: flex; gap: 6px; }
+  .s-field { flex: 1; height: 26px; background: #fff; border-radius: 6px; border: 1px solid #e0ddd6; }
+  .s-btn-row { display: flex; justify-content: space-between; gap: 8px; margin-top: 4px; }
+  .s-back { flex: 1; height: 28px; background: #e8e5de; border-radius: 6px; }
+  .s-next { flex: 1; height: 28px; background: #888; border-radius: 6px; }
+
+  /* After: single page checkout */
+  .checkout-header { display: flex; justify-content: space-between; align-items: center; margin-bottom: 10px; }
+  .ch-title { height: 10px; width: 45%; background: var(--ink); border-radius: 5px; }
+  .ch-step { height: 8px; width: 20%; background: #e0ddd6; border-radius: 4px; }
+  .order-card { background: #f5f4f0; border-radius: 10px; padding: 10px; margin-bottom: 8px; }
+  .oc-row { display: flex; align-items: center; gap: 8px; margin-bottom: 6px; }
+  .oc-img { width: 28px; height: 28px; border-radius: 6px; background: #d8d5ce; flex-shrink: 0; }
+  .oc-lines { flex: 1; display: flex; flex-direction: column; gap: 4px; }
+  .oc-l1 { height: 7px; background: var(--ink); border-radius: 4px; width: 80%; }
+  .oc-l2 { height: 6px; background: #c8c5be; border-radius: 4px; width: 55%; }
+  .oc-price { height: 9px; width: 30px; background: var(--accent-warm); border-radius: 4px; }
+  .inline-fields { display: flex; flex-direction: column; gap: 6px; }
+  .inline-field { height: 28px; background: #fff; border-radius: 8px; border: 1px solid var(--border-strong); }
+  .inline-field-row { display: flex; gap: 6px; }
+  .pay-btn { height: 34px; background: var(--ink); border-radius: 8px; }
+
+  .next-project { display: flex; justify-content: space-between; align-items: center; padding: 2rem 2.5rem; border: 1px solid var(--border); border-radius: 20px; text-decoration: none; color: inherit; transition: transform 0.25s, box-shadow 0.25s; background: var(--bg-card); }
+  .next-project:hover { transform: translateY(-3px); box-shadow: 0 12px 36px rgba(0,0,0,0.08); }
+  .next-label { font-size: 0.75rem; font-weight: 500; letter-spacing: 0.1em; text-transform: uppercase; color: var(--ink-faint); margin-bottom: 4px; }
+  .next-title { font-family: var(--serif); font-size: 1.3rem; letter-spacing: -0.02em; }
+  .next-arrow { font-size: 1.5rem; color: var(--ink-muted); }
+  footer { max-width: 780px; margin: 0 auto; padding: 2rem 4rem 3rem; display: flex; justify-content: space-between; align-items: center; font-size: 0.82rem; color: var(--ink-faint); border-top: 1px solid var(--border); }
+  footer a { color: var(--ink-faint); text-decoration: none; transition: color 0.2s; }
+  footer a:hover { color: var(--ink); }
+  @media (max-width: 700px) { nav { padding: 1rem 1.5rem; } .project-hero, .project-body { padding-left: 1.5rem; padding-right: 1.5rem; } .project-cover { padding: 0 1.5rem; } .meta-row { grid-template-columns: 1fr 1fr; } footer { padding: 2rem 1.5rem; flex-direction: column; gap: 0.75rem; } }
+</style>
+</head>
+<body>
+
+<nav>
+  <a class="nav-logo" href="index.html">Ajileye Omotolani</a>
+  <a class="nav-back" href="index.html">← Back to portfolio</a>
+</nav>
+
+<div class="project-hero">
+  <p class="section-label">Case study — 2023</p>
+  <h1 class="project-title">Sade Period Tracker</h1>
+  <p class="project-title">Replacing a clinical 7-page setup with a streamlined 'Mindful Check-in'—reducing tracking friction and doubling daily engagement.</p>
+</div>
+
+<div class="project-cover">
+  <div class="cover-img">Sade Period Tracker</div>
+</div>
+
+<div class="project-body">
+
+  <div class="meta-row">
+    <div class="meta-cell"><p class="meta-label">Role</p><p class="meta-val">UX Designer</p></div>
+    <div class="meta-cell"><p class="meta-label">Platform</p><p class="meta-val">Web (desktop + mobile)</p></div>
+    <div class="meta-cell"><p class="meta-label">Duration</p><p class="meta-val">6 weeks</p></div>
+    <div class="meta-cell"><p class="meta-label">Tools</p><p class="meta-val">Figma, Hotjar, Optimizely</p></div>
+  </div>
+
+  <h2 class="section-heading">Overview</h2>
+  <p class="body-text">Initial user research for Sade revealed that a third of users abandoned the app during the initial cycle setup. Analytics showed a significant drop-off during the symptom-logging phase, as users felt overwhelmed by dense, multi-page forms. Navigating back and forth to edit health data created 'tracking fatigue,' leading many to stop using the app before completing their first cycle entry.</p>
+  <p class="body-text">Bringing Sadé from concept to a high-fidelity reality, I engineered a streamlined onboarding and logging experience designed for maximum retention. By mapping out every touchpoint from scratch, I was able to build a cohesive design system—centered on a 'goal-first' card layout—that ensures a low-friction entry point for users during their most sensitive health journeys.</p>
+
+  <h2 class="section-heading">Goals</h2>
+  <ul class="goals-list">
+    <li><span class="goal-dot"></span>The primary objective was to reduce onboarding abandonment by 15% within the core user base. By simplifying the initial health setup into a 3-step journey, I aimed to ensure that more users successfully reached their first cycle prediction without feeling overwhelmed by the data entry process.</li>
+    <li><span class="goal-dot"></span>I designed the Sade interface to lower 'tracking friction' by 15%, specifically targeting the drop-off point between account creation and daily symptom logging. The goal was to transform the app from a complex medical tool into a seamless daily habit through an intuitive, 'goal-first' architecture.</li>
+    <li><span class="goal-dot"></span>Keep order summary visible at all times without requiring a separate confirmation page</li>
+    <li><span class="goal-dot"></span>The design strategy focused on increasing the successful 'First-Log' rate by 15% among the target demographic. By eliminating the multi-page navigation typical of health apps, I created a streamlined path that encourages users to complete their health profiles and engage with the app’s predictive features immediately.</li>
+  </ul>
+
+  <hr />
+
+  <h2 class="section-heading">Before &amp; after</h2>
+  <p class="body-text">I designed the Sadé logging experience to replace the cumbersome 7-step entry systems seen in legacy health tools. My architecture uses a dynamic, goal-first layout that brings cycle history, symptom tracking, and notifications into a single-flow experience. With inline validation and a persistent summary of their input, users can navigate their health data with 60% fewer screen transitions.</p>
+
+  <div class="ba-section">
+    <div class="ba-label-row">
+      <div class="ba-label before">One</div>
+      <div class="ba-label after">Two</div>
+    </div>
+    <div class="ba-screens">
+      <!-- BEFORE MOCK -->
+     <div class="screen-mock after-screen" style="max-width: 800px; margin: 0 auto;"> 
+  <div class="screen-bar">
+    <div class="bar-dot" style="background:#ff5f57;"></div>
+    <div class="bar-dot" style="background:#febc2e;"></div>
+    <div class="bar-dot" style="background:#28c840;"></div>
+  </div>
+
+  <div class="screen-body" style="padding: 0; overflow: hidden; background: #fff; aspect-ratio: 16 / 10;">
+    <img src="images/track.png" 
+         alt="IEEA Platform Dashboard" 
+         style="width: 100%; 
+                height: 100%; 
+                object-fit: contain; 
+                display: block;">
+    </div>
+</div>
+      </div>
+      <!-- AFTER MOCK -->
+     <div class="screen-mock after-screen" style="max-width: 800px; margin: 0 auto;"> 
+  <div class="screen-bar">
+    <div class="bar-dot" style="background:#ff5f57;"></div>
+    <div class="bar-dot" style="background:#febc2e;"></div>
+    <div class="bar-dot" style="background:#28c840;"></div>
+  </div>
+
+  <div class="screen-body" style="padding: 0; overflow: hidden; background: #fff; aspect-ratio: 16 / 10;">
+    <img src="images/onboarding2.png" 
+         alt="IEEA Platform Dashboard" 
+         style="width: 100%; 
+                height: 100%; 
+                object-fit: contain; 
+                display: block;">
+    </div>
+</div>
+    </div>
+  </div>
+
+
+  <hr />
+
+  <h2 class="section-heading">Outcome</h2>
+  <p class="body-text">The intuitive onboarding journey I designed led to a 22% increase in successful health profile completions, significantly beating the 15% goal. I optimized the documentation pipeline to reduce the initial setup time from 4.1 minutes to 2.3 minutes. The project was architected in four scalable phases, providing a clear roadmap for the platform’s feature expansion.</p>
+
+  <hr />
+
+  <a class="next-project" href="project-orbit.html">
+    <div>
+      <p class="next-label">Next project</p>
+      <p class="next-title">SprintScope — Engineering the Perfect Start</p>
+    </div>
+    <span class="next-arrow">→</span>
+  </a>
+
+</div>
+
+<footer>
+  <span>© 2025 Ajileye Omotolani</span>
+  <a href="index.html">← Back to all work</a>
+</footer>
+
+</body>
+</html>

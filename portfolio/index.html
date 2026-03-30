@@ -1,0 +1,741 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Ajileye Omotolani — UX/UI Designer</title>
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=DM+Serif+Display:ital@0;1&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet" />
+<style>
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+  :root {
+    --ink: #111110;
+    --ink-muted: #6b6b67;
+    --ink-faint: #c4c4be;
+    --bg: #faf9f7;
+    --bg-card: #ffffff;
+    --accent: #1a1a18;
+    --accent-warm: #d4622a;
+    --border: rgba(0,0,0,0.08);
+    --border-strong: rgba(0,0,0,0.14);
+    --radius: 16px;
+    --serif: 'DM Serif Display', Georgia, serif;
+    --sans: 'DM Sans', system-ui, sans-serif;
+  }
+
+  html { scroll-behavior: smooth; }
+
+  body {
+    font-family: var(--sans);
+    background: var(--bg);
+    color: var(--ink);
+    font-size: 16px;
+    line-height: 1.65;
+    -webkit-font-smoothing: antialiased;
+  }
+
+  /* ── NAV ── */
+  nav {
+    position: fixed; top: 0; left: 0; right: 0; z-index: 100;
+    display: flex; justify-content: space-between; align-items: center;
+    padding: 1.25rem 4rem;
+    background: rgba(250,249,247,0.88);
+    backdrop-filter: blur(12px);
+    border-bottom: 1px solid var(--border);
+  }
+  .nav-logo {
+    font-family: var(--serif);
+    font-size: 1.25rem;
+    letter-spacing: -0.01em;
+    color: var(--ink);
+    text-decoration: none;
+  }
+  .nav-links { display: flex; gap: 2.5rem; list-style: none; }
+  .nav-links a {
+    font-size: 0.875rem;
+    font-weight: 400;
+    color: var(--ink-muted);
+    text-decoration: none;
+    letter-spacing: 0.01em;
+    transition: color 0.2s;
+  }
+  .nav-links a:hover { color: var(--ink); }
+
+  /* ── SECTIONS ── */
+  section { padding: 7rem 4rem; max-width: 1100px; margin: 0 auto; }
+  .section-label {
+    font-size: 0.75rem;
+    font-weight: 500;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: var(--ink-faint);
+    margin-bottom: 1.5rem;
+  }
+
+  /* ── HERO ── */
+  #hero {
+    padding-top: 14rem;
+    padding-bottom: 6rem;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 4rem;
+    align-items: end;
+  }
+  .hero-headline {
+    font-family: var(--serif);
+    font-size: clamp(2.8rem, 5vw, 4.5rem);
+    line-height: 1.1;
+    letter-spacing: -0.02em;
+    color: var(--ink);
+  }
+  .hero-headline em {
+    font-style: italic;
+    color: var(--accent-warm);
+  }
+  .hero-right { padding-bottom: 0.5rem; }
+  .hero-bio {
+    font-size: 1.05rem;
+    color: var(--ink-muted);
+    line-height: 1.75;
+    max-width: 360px;
+    margin-bottom: 2rem;
+  }
+  .hero-ctas { display: flex; gap: 1rem; flex-wrap: wrap; }
+  .btn-primary {
+    display: inline-block;
+    background: var(--ink);
+    color: #fff;
+    padding: 0.75rem 1.75rem;
+    border-radius: 100px;
+    font-size: 0.9rem;
+    font-weight: 500;
+    text-decoration: none;
+    transition: opacity 0.2s, transform 0.2s;
+  }
+  .btn-primary:hover { opacity: 0.82; transform: translateY(-1px); }
+  .btn-ghost {
+    display: inline-block;
+    color: var(--ink);
+    border: 1px solid var(--border-strong);
+    padding: 0.75rem 1.75rem;
+    border-radius: 100px;
+    font-size: 0.9rem;
+    font-weight: 400;
+    text-decoration: none;
+    transition: background 0.2s, transform 0.2s;
+  }
+  .btn-ghost:hover { background: rgba(0,0,0,0.04); transform: translateY(-1px); }
+
+  /* Hero avatar area */
+  .hero-avatar-wrap {
+    position: relative;
+    width: 100%;
+    max-width: 420px;
+  }
+  .avatar-placeholder {
+    width: 100%;
+    aspect-ratio: 3/4;
+    background: linear-gradient(150deg, #e8e5de 0%, #d4d0c7 100%);
+    border-radius: 24px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    overflow: hidden;
+    position: relative;
+  }
+  .avatar-initials {
+    font-family: var(--serif);
+    font-size: 5rem;
+    color: rgba(0,0,0,0.18);
+    font-style: italic;
+  }
+  .hero-badge {
+    position: absolute;
+    bottom: -1rem;
+    right: -1rem;
+    background: var(--bg-card);
+    border: 1px solid var(--border);
+    border-radius: 14px;
+    padding: 0.9rem 1.2rem;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    box-shadow: 0 4px 24px rgba(0,0,0,0.07);
+  }
+  .badge-dot {
+    width: 8px; height: 8px;
+    border-radius: 50%;
+    background: #3ab07d;
+    flex-shrink: 0;
+  }
+  .badge-text { font-size: 0.8rem; font-weight: 500; color: var(--ink); }
+  .badge-sub { font-size: 0.72rem; color: var(--ink-muted); margin-top: 1px; }
+
+  /* ── DIVIDER ── */
+  .divider {
+    max-width: 1100px;
+    margin: 0 auto;
+    padding: 0 4rem;
+    border: none;
+    border-top: 1px solid var(--border);
+  }
+
+  /* ── ABOUT ── */
+  #about {
+    display: grid;
+    grid-template-columns: 1fr 1.4fr;
+    gap: 5rem;
+    align-items: start;
+  }
+  .about-heading {
+    font-family: var(--serif);
+    font-size: clamp(2rem, 3vw, 2.8rem);
+    line-height: 1.15;
+    letter-spacing: -0.02em;
+  }
+  .about-text {
+    font-size: 1rem;
+    color: var(--ink-muted);
+    line-height: 1.8;
+    margin-bottom: 1.5rem;
+  }
+  .stats-row { display: flex; gap: 2.5rem; margin-top: 2rem; }
+  .stat-item {}
+  .stat-num {
+    font-family: var(--serif);
+    font-size: 2rem;
+    color: var(--ink);
+    display: block;
+    line-height: 1;
+  }
+  .stat-label {
+    font-size: 0.8rem;
+    color: var(--ink-muted);
+    margin-top: 4px;
+    display: block;
+  }
+
+  /* ── SKILLS ── */
+  #skills { padding-top: 0; }
+  .skills-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+    gap: 1px;
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    overflow: hidden;
+    background: var(--border);
+  }
+  .skill-cell {
+    background: var(--bg-card);
+    padding: 2rem 1.75rem;
+    transition: background 0.2s;
+  }
+  .skill-cell:hover { background: #f5f4f0; }
+  .skill-icon {
+    width: 36px; height: 36px;
+    border-radius: 8px;
+    background: var(--bg);
+    border: 1px solid var(--border);
+    display: flex; align-items: center; justify-content: center;
+    margin-bottom: 1rem;
+    font-size: 16px;
+  }
+  .skill-name {
+    font-weight: 500;
+    font-size: 0.95rem;
+    margin-bottom: 0.35rem;
+  }
+  .skill-desc {
+    font-size: 0.82rem;
+    color: var(--ink-muted);
+    line-height: 1.55;
+  }
+
+  /* ── WORK ── */
+  #work {}
+  .work-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 1.5rem;
+    margin-top: 3rem;
+  }
+  .case-card {
+    background: var(--bg-card);
+    border: 1px solid var(--border);
+    border-radius: 20px;
+    overflow: hidden;
+    cursor: pointer;
+    transition: transform 0.25s, box-shadow 0.25s;
+    text-decoration: none;
+    color: inherit;
+    display: block;
+  }
+  .case-card:hover {
+    transform: translateY(-4px);
+    box-shadow: 0 16px 48px rgba(0,0,0,0.09);
+  }
+  .case-card.featured {
+    grid-column: 1 / -1;
+  }
+  .case-thumb {
+    width: 100%;
+    aspect-ratio: 16/9;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-family: var(--serif);
+    font-style: italic;
+    font-size: 1.5rem;
+    letter-spacing: -0.02em;
+  }
+  .case-card.featured .case-thumb {
+    aspect-ratio: 21/9;
+    font-size: 2.2rem;
+  }
+  .thumb-1 { background: linear-gradient(135deg, #1c1c1a 0%, #3a3a35 100%); color: rgba(255,255,255,0.25); }
+  .thumb-2 { background: linear-gradient(135deg, #f0ebe2 0%, #e0d8cc 100%); color: rgba(0,0,0,0.15); }
+  .thumb-3 { background: linear-gradient(135deg, #d4622a 0%, #e8895e 100%); color: rgba(255,255,255,0.2); }
+  .case-body { padding: 1.5rem 1.75rem 1.75rem; }
+  .case-tags { display: flex; gap: 8px; flex-wrap: wrap; margin-bottom: 0.85rem; }
+  .tag {
+    font-size: 0.72rem;
+    font-weight: 500;
+    letter-spacing: 0.04em;
+    padding: 4px 10px;
+    border-radius: 100px;
+    border: 1px solid var(--border-strong);
+    color: var(--ink-muted);
+    text-transform: uppercase;
+  }
+  .case-title {
+    font-family: var(--serif);
+    font-size: 1.4rem;
+    letter-spacing: -0.02em;
+    margin-bottom: 0.6rem;
+  }
+  .case-card.featured .case-title { font-size: 1.75rem; }
+  .case-desc { font-size: 0.88rem; color: var(--ink-muted); line-height: 1.6; }
+  .case-meta {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    margin-top: 1.25rem;
+    padding-top: 1.25rem;
+    border-top: 1px solid var(--border);
+    font-size: 0.8rem;
+    color: var(--ink-faint);
+  }
+  .case-arrow {
+    width: 28px; height: 28px;
+    border-radius: 50%;
+    border: 1px solid var(--border-strong);
+    display: flex; align-items: center; justify-content: center;
+    font-size: 13px;
+    color: var(--ink);
+    transition: background 0.2s, transform 0.2s;
+  }
+  .case-card:hover .case-arrow { background: var(--ink); color: #fff; transform: rotate(45deg); }
+
+  /* ── PROCESS ── */
+  #process {}
+  .process-grid {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 1px;
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    overflow: hidden;
+    background: var(--border);
+    margin-top: 3rem;
+  }
+  .process-step {
+    background: var(--bg-card);
+    padding: 2rem 1.5rem;
+  }
+  .step-num {
+    font-family: var(--serif);
+    font-size: 2rem;
+    color: var(--ink-faint);
+    display: block;
+    margin-bottom: 1rem;
+    font-style: italic;
+  }
+  .step-name {
+    font-weight: 500;
+    margin-bottom: 0.4rem;
+    font-size: 0.95rem;
+  }
+  .step-desc { font-size: 0.82rem; color: var(--ink-muted); line-height: 1.55; }
+
+  /* ── CONTACT ── */
+  #contact {
+    max-width: 640px;
+  }
+  .contact-heading {
+    font-family: var(--serif);
+    font-size: clamp(2rem, 3.5vw, 3.2rem);
+    letter-spacing: -0.025em;
+    line-height: 1.1;
+    margin-bottom: 1rem;
+  }
+  .contact-heading em { font-style: italic; color: var(--accent-warm); }
+  .contact-sub { color: var(--ink-muted); margin-bottom: 2.5rem; }
+  .form-group { margin-bottom: 1.25rem; }
+  .form-label { font-size: 0.8rem; font-weight: 500; letter-spacing: 0.03em; display: block; margin-bottom: 0.4rem; color: var(--ink-muted); }
+  .form-input, .form-textarea {
+    width: 100%;
+    background: var(--bg-card);
+    border: 1px solid var(--border-strong);
+    border-radius: 12px;
+    padding: 0.85rem 1rem;
+    font-family: var(--sans);
+    font-size: 0.95rem;
+    color: var(--ink);
+    outline: none;
+    transition: border-color 0.2s;
+    -webkit-appearance: none;
+  }
+  .form-input:focus, .form-textarea:focus { border-color: var(--ink); }
+  .form-textarea { height: 130px; resize: vertical; }
+  .form-row { display: grid; grid-template-columns: 1fr 1fr; gap: 1rem; }
+  .form-submit {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    background: var(--ink);
+    color: #fff;
+    border: none;
+    padding: 0.85rem 2rem;
+    border-radius: 100px;
+    font-family: var(--sans);
+    font-size: 0.9rem;
+    font-weight: 500;
+    cursor: pointer;
+    transition: opacity 0.2s, transform 0.2s;
+    margin-top: 0.5rem;
+  }
+  .form-submit:hover { opacity: 0.82; transform: translateY(-1px); }
+
+  /* ── FOOTER ── */
+  footer {
+    max-width: 1100px;
+    margin: 0 auto;
+    padding: 3rem 4rem;
+    border-top: 1px solid var(--border);
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    font-size: 0.82rem;
+    color: var(--ink-faint);
+  }
+  .footer-links { display: flex; gap: 2rem; }
+  .footer-links a { color: var(--ink-faint); text-decoration: none; transition: color 0.2s; }
+  .footer-links a:hover { color: var(--ink); }
+
+  /* ── ANIMATIONS ── */
+  @keyframes fadeUp {
+    from { opacity: 0; transform: translateY(24px); }
+    to   { opacity: 1; transform: translateY(0); }
+  }
+  .fade-up {
+    opacity: 0;
+    animation: fadeUp 0.7s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+  }
+  .delay-1 { animation-delay: 0.12s; }
+  .delay-2 { animation-delay: 0.24s; }
+  .delay-3 { animation-delay: 0.36s; }
+  .delay-4 { animation-delay: 0.48s; }
+
+  /* ── RESPONSIVE ── */
+  @media (max-width: 860px) {
+    nav { padding: 1rem 2rem; }
+    .nav-links { gap: 1.5rem; }
+    section { padding: 5rem 2rem; }
+    .divider { padding: 0 2rem; }
+    #hero { grid-template-columns: 1fr; padding-top: 10rem; gap: 3rem; }
+    .hero-avatar-wrap { display: none; }
+    #about { grid-template-columns: 1fr; gap: 2.5rem; }
+    .work-grid { grid-template-columns: 1fr; }
+    .case-card.featured { grid-column: auto; }
+    .process-grid { grid-template-columns: 1fr 1fr; }
+    footer { flex-direction: column; gap: 1rem; text-align: center; }
+    .footer-links { flex-wrap: wrap; justify-content: center; }
+  }
+
+  @media (max-width: 540px) {
+    .form-row { grid-template-columns: 1fr; }
+    .skills-grid { grid-template-columns: 1fr 1fr; }
+    .process-grid { grid-template-columns: 1fr; }
+    .stats-row { gap: 1.5rem; }
+  }
+</style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav>
+  <a class="nav-logo" href="#hero">Ajileye Omotolani</a>
+  <ul class="nav-links">
+    <li><a href="#about">About</a></li>
+    <li><a href="#work">Work</a></li>
+    <li><a href="#skills">Skills</a></li>
+    <li><a href="#contact">Contact</a></li>
+  </ul>
+</nav>
+
+<!-- HERO -->
+<section id="hero">
+  <div>
+    <p class="section-label fade-up">UX / UI Designer — Ibadan, Nigeria</p>
+    <h1 class="hero-headline fade-up delay-1">
+      Designing <em>clarity</em><br />from complexity.
+    </h1>
+  </div>
+  <div class="hero-right fade-up delay-2">
+    <p class="hero-bio">
+      I craft digital experiences that feel intuitive, look beautiful, and actually solve problems. Currently open to freelance and full-time opportunities.
+    </p>
+    <div class="hero-ctas">
+      <a href="#work" class="btn-primary">See my work</a>
+      <a href="#contact" class="btn-ghost">Get in touch</a>
+    </div>
+  </div>
+</section>
+
+<hr class="divider" />
+
+<!-- ABOUT -->
+<section id="about">
+  <div>
+    <p class="section-label">About me</p>
+    <h2 class="about-heading">Designer. Thinker.<br />Problem solver.</h2>
+    <div class="stats-row">
+      <div class="stat-item">
+        <span class="stat-num">4+</span>
+        <span class="stat-label">Years experience</span>
+      </div>
+      <div class="stat-item">
+        <span class="stat-num">18</span>
+        <span class="stat-label">Projects shipped</span>
+      </div>
+      <div class="stat-item">
+        <span class="stat-num">12</span>
+        <span class="stat-label">Happy clients</span>
+      </div>
+    </div>
+  </div>
+  <div>
+    <p class="about-text">
+      I'm a UX/UI designer based in Ibadan with a background in visual communication. I believe the best design is invisible — it gets out of the way and lets people do what they came to do.
+    </p>
+    <p class="about-text">
+      My process starts with deep curiosity: listening to users, questioning assumptions, and finding the underlying need beneath the stated one. Then I bring ideas to life through research, wireframing, and high-fidelity prototypes.
+    </p>
+    <p class="about-text">
+      When I'm not designing, I'm probably sketching, reading about cognitive psychology, or hunting for good jollof.
+    </p>
+  </div>
+</section>
+
+<hr class="divider" />
+
+<!-- SKILLS -->
+<section id="skills">
+  <p class="section-label">Skills &amp; tools</p>
+  <div class="skills-grid">
+    <div class="skill-cell">
+      <div class="skill-icon">✦</div>
+      <p class="skill-name">Product Design</p>
+      <p class="skill-desc">End-to-end design from discovery through handoff, including flows, wireframes, and final UI.</p>
+    </div>
+    <div class="skill-cell">
+      <div class="skill-icon">◎</div>
+      <p class="skill-name">User Research</p>
+      <p class="skill-desc">Interviews, usability tests, surveys, and synthesis. Turning raw insight into design decisions.</p>
+    </div>
+    <div class="skill-cell">
+      <div class="skill-icon">⬡</div>
+      <p class="skill-name">Interaction Design</p>
+      <p class="skill-desc">Micro-interactions, animation principles, and prototyping realistic flows in Figma and Protopie.</p>
+    </div>
+    <div class="skill-cell">
+      <div class="skill-icon">▣</div>
+      <p class="skill-name">Design Systems</p>
+      <p class="skill-desc">Building scalable component libraries and documentation that engineering teams actually use.</p>
+    </div>
+    <div class="skill-cell">
+      <div class="skill-icon">◈</div>
+      <p class="skill-name">Figma</p>
+      <p class="skill-desc">Advanced components, auto-layout, variables, and prototyping. It's basically home.</p>
+    </div>
+    <div class="skill-cell">
+      <div class="skill-icon">◻</div>
+      <p class="skill-name">Framer / HTML &amp; CSS</p>
+      <p class="skill-desc">Enough front-end fluency to prototype in code and communicate precisely with developers.</p>
+    </div>
+  </div>
+</section>
+
+<hr class="divider" />
+
+<!-- WORK -->
+<section id="work">
+  <p class="section-label">Selected work</p>
+  <h2 style="font-family: var(--serif); font-size: clamp(2rem, 3vw, 2.8rem); letter-spacing: -0.02em; line-height: 1.1; max-width: 480px;">
+    Projects I'm proud of.
+  </h2>
+
+  <div class="work-grid">
+
+    <!-- Featured card -->
+    <a class="case-card featured" href="project-kuda.html">
+      <div class="case-thumb thumb-1">IEEA Platform Design</div>
+      <div class="case-body">
+        <div class="case-tags">
+          <span class="tag">Web App</span>
+          <span class="tag">IEEA</span>
+          <span class="tag">2024</span>
+        </div>
+        <h3 class="case-title">IEEA — Designing a Seamless User Experience</h3>
+        <p class="case-desc">Designed an intuitive IEEA platform that optimizes user journeys, making it easier for users to access resources and complete tasks efficiently.</p>
+        <div class="case-meta">
+          <span>UX Research · UI Design · Prototype</span>
+          <div class="case-arrow">→</div>
+        </div>
+      </div>
+    </a>
+
+    <!-- Card 2 -->
+    <a class="case-card" href="project-checkout.html">
+      <div class="case-thumb thumb-2">E-commerce Flow</div>
+      <div class="case-body">
+        <div class="case-tags">
+          <span class="tag">Web</span>
+          <span class="tag">E-commerce</span>
+        </div>
+        <h3 class="case-title">Checkout Flow Optimisation</h3>
+        <p class="case-desc">Simplified a 7-step checkout into a single-page flow. Cart abandonment dropped 22% in A/B tests.</p>
+        <div class="case-meta">
+          <span>UX Audit · Redesign</span>
+          <div class="case-arrow">→</div>
+        </div>
+      </div>
+    </a>
+
+    <!-- Card 3 -->
+    <a class="case-card" href="project-orbit.html">
+      <div class="case-thumb thumb-3">Design System</div>
+      <div class="case-body">
+        <div class="case-tags">
+          <span class="tag">Design System</span>
+          <span class="tag">SaaS</span>
+        </div>
+        <h3 class="case-title">SprintScope — Engineering the Perfect Start</h3>
+        <p class="case-desc">Built a token-based design system from scratch for a B2B SaaS platform, serving 4 product teams across 3 platforms.</p>
+        <div class="case-meta">
+          <span>Figma · Documentation</span>
+          <div class="case-arrow">→</div>
+        </div>
+      </div>
+    </a>
+
+  </div>
+</section>
+
+<hr class="divider" />
+
+<!-- PROCESS -->
+<section id="process">
+  <p class="section-label">My process</p>
+  <div class="process-grid">
+    <div class="process-step">
+      <span class="step-num">01</span>
+      <p class="step-name">Discover</p>
+      <p class="step-desc">User interviews, competitor analysis, and stakeholder alignment to define what actually needs solving.</p>
+    </div>
+    <div class="process-step">
+      <span class="step-num">02</span>
+      <p class="step-name">Define</p>
+      <p class="step-desc">Synthesis into clear problem statements, personas, and opportunity areas that guide all decisions ahead.</p>
+    </div>
+    <div class="process-step">
+      <span class="step-num">03</span>
+      <p class="step-name">Design</p>
+      <p class="step-desc">Rapid sketches → wireframes → high-fidelity prototypes. Iterating quickly, testing often.</p>
+    </div>
+    <div class="process-step">
+      <span class="step-num">04</span>
+      <p class="step-name">Deliver</p>
+      <p class="step-desc">Handoff documentation, design tokens, and close collaboration with engineers through to launch.</p>
+    </div>
+  </div>
+</section>
+
+<hr class="divider" />
+
+<!-- CONTACT -->
+<section id="contact">
+  <p class="section-label">Contact</p>
+  <h2 class="contact-heading">Let's make something <em>great</em> together.</h2>
+  
+  <form action="https://formspree.io/f/xlgogovz" method="POST">
+    <div class="form-row" style="margin-bottom: 1.25rem;">
+      <div class="form-group" style="margin-bottom: 0;">
+        <label class="form-label" for="name">Full name</label>
+        <input class="form-input" name="name" type="text" id="name" placeholder="Your name" required />
+      </div>
+	<input type="hidden" name="_next" value="https://ajileyeomotolaniportfolio.netlify.app/thanks.html">
+      <div class="form-group" style="margin-bottom: 0;">
+        <label class="form-label" for="email">Email address</label>
+        <input class="form-input" name="email" type="email" id="email" placeholder="you@email.com" required />
+      </div>
+    </div>
+    <div class="form-group">
+      <label class="form-label" for="subject">Subject</label>
+      <input class="form-input" name="subject" type="text" id="subject" placeholder="What's this about?" />
+    </div>
+    <div class="form-group">
+      <label class="form-label" for="message">Message</label>
+      <textarea class="form-textarea" name="message" id="message" placeholder="Tell me about your project..." required></textarea>
+    </div>
+    <button class="form-submit" type="submit">
+      Send message <span>→</span>
+    </button>
+  </form>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <span>© 2025 Ajileye Omotolani. All rights reserved.</span>
+  <div class="footer-links">
+    <a href="https://www.linkedin.com/in/ajileyeomotolani">LinkedIn</a>
+    <a href="#">Dribbble</a>
+    <a href="#">Behance</a>
+    <a href="https://drive.google.com/file/d/18LjQ6bZ84zWpICP-fgvB_yPN-9X_Slis/view?usp=sharing">Read.cv</a>
+  </div>
+</footer>
+
+<script>
+  // KEEP THIS: This makes your sections fade in as you scroll
+  const observer = new IntersectionObserver((entries) => {
+    entries.forEach(entry => {
+      if (entry.isIntersecting) {
+        entry.target.classList.add('fade-up');
+        observer.unobserve(entry.target);
+      }
+    });
+  }, { threshold: 0.1 });
+
+  document.querySelectorAll('.case-card, .skill-cell, .process-step').forEach(el => {
+    observer.observe(el);
+  });
+
+  // DELETE ONLY THE "handleSubmit" function that was here before.
+  // Formspree will handle the button click automatically now.
+</script>
+
+</body>
+</html>
